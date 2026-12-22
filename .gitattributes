@@ -1,0 +1,6 @@
+# Check text files out with LF line endings on every computer, as .editorconfig and
+# Prettier expect. Without this, Windows checkouts get CRLF and every file looks unformatted.
+* text=auto eol=lf
+# Windows command scripts need Windows line endings.
+*.bat text eol=crlf
+*.cmd text eol=crlf

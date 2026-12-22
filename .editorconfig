@@ -1,0 +1,26 @@
+# Basic formatting shared by most code editors. See https://editorconfig.org
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 4
+max_line_length = 100
+
+[*.{js,jsx,ts,tsx,json,css,html,yml,yaml}]
+indent_size = 2
+
+# Two trailing spaces mean a line break in Markdown.
+[*.md]
+trim_trailing_whitespace = false
+
+# Windows command scripts need Windows line endings.
+[*.{bat,cmd}]
+end_of_line = crlf
+
+# Makefiles only work with tabs.
+[Makefile]
+indent_style = tab

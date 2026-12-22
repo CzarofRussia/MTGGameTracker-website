@@ -14,6 +14,7 @@ Unofficial fan-made tool. Not affiliated with or endorsed by Wizards of the Coas
 | `privacy.html` | Privacy policy |
 | `terms.html` | Terms of use |
 | `styles.css` | All styles |
+| `.editorconfig`, `.prettierrc.json` | Editor and formatter settings |
 | `images/` | Favicon, and later the screenshots and QR codes |
 
 ## Preview locally
@@ -23,6 +24,16 @@ python -m http.server 8000
 ```
 
 Then open http://localhost:8000.
+
+## Formatting
+
+Layout is set by [Prettier](https://prettier.io), with the same settings as the app
+(`.prettierrc.json`, plus indents and line endings from `.editorconfig`). There's no
+`package.json`, so run it with `npx` (needs Node.js):
+
+```sh
+npx prettier@3.10.3 --write .
+```
 
 ## Filling in the placeholders
 
