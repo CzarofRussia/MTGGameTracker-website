@@ -4,11 +4,16 @@
   --ice: #dff1f7;
   --ink: #06222e;
   --pink: #ff2e7e;
+  --pink-hover: #ff5292;
   --white: #ffffff;
   --ink-soft: #2c4651; /* body copy on ice/white, 9.6:1 on ice */
+  --text-on-ink: #cfe3ea; /* soft text in the dark download section, 12:1 on ink */
   --line: rgba(6, 34, 46, 0.18);
   --radius: 20px;
-  --font-head: 'Space Grotesk', system-ui, sans-serif;
+  --radius-pill: 999px; /* larger than any button, so the ends are always fully round */
+  /* The smallest comfortable tap size on phones (Apple's guideline is 44 points). */
+  --touch-target: 44px;
+  --font-heading: 'Space Grotesk', system-ui, sans-serif;
   --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 }
 
@@ -45,7 +50,7 @@ img {
 h1,
 h2,
 h3 {
-  font-family: var(--font-head);
+  font-family: var(--font-heading);
   line-height: 1.12;
   margin: 0 0 0.5em;
   letter-spacing: -0.01em;
@@ -115,9 +120,9 @@ a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 44px;
+  min-height: var(--touch-target);
   padding: 10px 20px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   font-weight: 600;
   text-decoration: none;
   white-space: nowrap;
@@ -125,11 +130,11 @@ a {
 
 .btn-pink {
   background: var(--pink);
-  color: var(--ink); /* 4.9:1 */
+  color: var(--ink); /* contrast 4.9:1, enough for button text */
 }
 
 .btn-pink:hover {
-  background: #ff5292;
+  background: var(--pink-hover);
 }
 
 /* Header */
@@ -152,7 +157,7 @@ a {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  font-family: var(--font-head);
+  font-family: var(--font-heading);
   font-weight: 700;
   font-size: 1.15rem;
   text-decoration: none;
@@ -168,7 +173,7 @@ a {
 .site-nav a:not(.btn) {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
+  min-height: var(--touch-target);
   padding: 0 10px;
   font-weight: 500;
   text-decoration: none;
@@ -195,7 +200,7 @@ a {
   display: inline-block;
   margin-bottom: 16px;
   padding: 4px 12px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--white);
   font-size: 0.875rem;
   font-weight: 600;
@@ -265,7 +270,7 @@ a {
   text-align: center;
 }
 
-.ph-note {
+.placeholder-note {
   font-weight: 500;
   font-size: 0.8rem;
   color: var(--ink-soft);
@@ -304,7 +309,7 @@ a {
   width: 34%;
   height: 22px;
   transform: translateX(-50%);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--ink);
   z-index: 1;
 }
@@ -395,7 +400,7 @@ a {
   font-size: 1.0625rem;
 }
 
-.step-num {
+.step-number {
   flex: none;
   display: inline-flex;
   align-items: center;
@@ -405,12 +410,12 @@ a {
   border-radius: 50%;
   background: var(--pink);
   color: var(--ink);
-  font-family: var(--font-head);
+  font-family: var(--font-heading);
   font-weight: 700;
 }
 
 .download-note {
-  color: #cfe3ea; /* 12:1 on ink */
+  color: var(--text-on-ink);
 }
 
 .qr-big-row {
@@ -448,7 +453,7 @@ a {
   max-width: 220px;
   margin-top: 18px;
   padding: 10px 16px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--pink);
   color: var(--ink);
   font-weight: 600;
@@ -458,7 +463,7 @@ a {
 }
 
 a.store-btn:hover {
-  background: #ff5292;
+  background: var(--pink-hover);
 }
 
 .download a.store-btn:focus-visible {
@@ -494,7 +499,7 @@ a.store-btn:hover {
   text-underline-offset: 3px;
 }
 
-.ph-inline {
+.placeholder-inline {
   padding: 1px 8px;
   border: 1.5px dashed var(--ink);
   border-radius: 6px;
@@ -543,7 +548,8 @@ a.store-btn:hover {
   color: var(--ink-soft);
 }
 
-/* Responsive */
+/* Responsive. The two widths, 900px (tablets) and 520px (phones), are repeated because
+   CSS variables can't be used in media queries. */
 @media (max-width: 900px) {
   .hero-grid,
   .download-grid {
