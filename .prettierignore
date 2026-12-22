@@ -1,0 +1,5 @@
+# Prettier also reads .editorconfig for indents and line endings.
+# Markdown is written by hand: formatting it could change how the docs read.
+*.md
+# Pictures aren't code.
+images/
