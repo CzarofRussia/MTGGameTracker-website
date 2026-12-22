@@ -36,6 +36,7 @@ grep -n "PLACEHOLDER" *.html
 - **QR codes:** save them as `images/qr-app-store.png` and `images/qr-google-play.png`. Each one should be square and high-contrast (black on white) with a white quiet-zone border. Before publishing, decode each image and check that it opens the right store URL. Each code is used twice on the page: small in the hero and large in the download section.
 - **Screenshots:** save them in `images/` (for example `screen-game.png`) and replace each placeholder div with the `<img>` from its comment, including descriptive `alt` text.
 - **Contact email:** in the footer of all three pages, and in the Contact section of `privacy.html` and `terms.html`. Add it before sharing the policy: people need it to ask for their account to be deleted.
+- **Publication date:** this branch's `privacy.html` and `terms.html` cover the Statistics subscription. Publish them when subscriptions are turned on, not before, and fill in the date at the top of both.
 - **Business name:** once the LLC exists, replace "Leif Hogue" in the footers and in the first paragraph of `privacy.html` and `terms.html`, and update their dates.
 
 If the app ends up on only one store, delete the other store's QR card in the hero and the download section, along with its store button.
