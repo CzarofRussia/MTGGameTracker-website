@@ -506,6 +506,43 @@ a.store-btn:hover {
   font-size: 0.875rem;
 }
 
+/* Privacy policy and terms */
+.legal {
+  padding: 56px 0 72px;
+  background: var(--white);
+}
+
+.legal-body {
+  max-width: 44rem;
+}
+
+.legal-body h1 {
+  font-size: clamp(2rem, 4.6vw, 2.75rem);
+}
+
+.legal-body h2 {
+  margin-top: 1.8em;
+  font-size: 1.5rem;
+}
+
+.legal-body h3 {
+  margin-top: 1.4em;
+  font-size: 1.125rem;
+}
+
+.legal-body ul {
+  margin: 0 0 1em;
+  padding-left: 1.3em;
+}
+
+.legal-body li {
+  margin-bottom: 0.4em;
+}
+
+.legal-date {
+  color: var(--ink-soft);
+}
+
 /* Responsive */
 @media (max-width: 900px) {
   .hero-grid,

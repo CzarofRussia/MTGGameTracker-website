@@ -11,6 +11,8 @@ Unofficial fan-made tool. Not affiliated with or endorsed by Wizards of the Coas
 | Path | What it is |
 |---|---|
 | `index.html` | The page |
+| `privacy.html` | Privacy policy |
+| `terms.html` | Terms of use |
 | `styles.css` | All styles |
 | `images/` | Favicon, and later the screenshots and QR codes |
 
@@ -24,16 +26,17 @@ Then open http://localhost:8000.
 
 ## Filling in the placeholders
 
-Every placeholder is marked with a `<!-- PLACEHOLDER: ... -->` comment in `index.html`, and the comment shows the code that replaces it. To list them all:
+Every placeholder is marked with a `<!-- PLACEHOLDER: ... -->` comment in the HTML files, and the comment shows the code that replaces it. To list them all:
 
 ```sh
-grep -n "PLACEHOLDER" index.html
+grep -n "PLACEHOLDER" *.html
 ```
 
 - **Store links:** replace each `<span class="store-btn is-placeholder">` with an `<a class="store-btn" href="...">`.
 - **QR codes:** save them as `images/qr-app-store.png` and `images/qr-google-play.png`. Each one should be square and high-contrast (black on white) with a white quiet-zone border. Before publishing, decode each image and check that it opens the right store URL. Each code is used twice on the page: small in the hero and large in the download section.
 - **Screenshots:** save them in `images/` (for example `screen-game.png`) and replace each placeholder div with the `<img>` from its comment, including descriptive `alt` text.
-- **Footer:** contact email and privacy policy link.
+- **Contact email:** in the footer of all three pages, and in the Contact section of `privacy.html` and `terms.html`. Add it before sharing the policy: people need it to ask for their account to be deleted.
+- **Business name:** once the LLC exists, replace "Leif Hogue" in the footers and in the first paragraph of `privacy.html` and `terms.html`, and update their dates.
 
 If the app ends up on only one store, delete the other store's QR card in the hero and the download section, along with its store button.
 
